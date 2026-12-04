@@ -35,62 +35,68 @@ SIFAT_NAMES = {
     "jahr": "Джахр (звонко)",
 }
 
-# Палитра: Тёмный кофе с молоком + Болотно-зелёный + Золото и татарский орнамент
+# Палитра: Тёплый бежевый (Латте) + Шоколадный текст + Болотно-зелёные кнопки
 CUSTOM_CSS = """
 body, .gradio-container {
-    background-color: #231a16 !important;
-    background-image: radial-gradient(circle at 25px 25px, rgba(196, 164, 124, 0.05) 2%, transparent 0%),
-                      radial-gradient(circle at 75px 75px, rgba(196, 164, 124, 0.05) 2%, transparent 0%) !important;
+    background-color: #f3eadf !important;
+    background-image: radial-gradient(circle at 25px 25px, rgba(140, 113, 86, 0.08) 2%, transparent 0%),
+                      radial-gradient(circle at 75px 75px, rgba(140, 113, 86, 0.08) 2%, transparent 0%) !important;
     background-size: 100px 100px !important;
-    color: #f3ebe1 !important;
+    color: #2b211c !important;
 }
 .block, .form, .panel {
-    background-color: #2f241f !important;
-    border: 1px solid #4a3b32 !important;
+    background-color: #faf6f0 !important;
+    border: 1px solid #d4c3b0 !important;
     border-radius: 14px !important;
+    box-shadow: 0 2px 8px rgba(74, 59, 50, 0.06) !important;
 }
-label span, .markdown-text h2, .markdown-text p {
-    color: #f3ebe1 !important;
+label span, .markdown-text h2, .markdown-text p, th, td {
+    color: #2b211c !important;
 }
 input, textarea, select, .wrap-inner {
-    background-color: #1c1411 !important;
-    color: #f3ebe1 !important;
-    border-color: #5c493e !important;
+    background-color: #ffffff !important;
+    color: #2b211c !important;
+    border-color: #c7b49e !important;
 }
 button.primary {
     background: linear-gradient(135deg, #3b5943 0%, #2c4433 100%) !important;
-    border: 1px solid #597d63 !important;
-    color: #f5f2eb !important;
+    border: 1px solid #2c4433 !important;
+    color: #faf6f0 !important;
     font-weight: 600 !important;
     border-radius: 12px !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+    box-shadow: 0 4px 10px rgba(59, 89, 67, 0.25) !important;
 }
 button.primary:hover {
     background: linear-gradient(135deg, #476b50 0%, #34523d 100%) !important;
 }
+button.primary:disabled {
+    background: #b8afa6 !important;
+    border-color: #a69c92 !important;
+    color: #faf6f0 !important;
+    box-shadow: none !important;
+}
 button.secondary {
-    background-color: #3d3029 !important;
-    border: 1px solid #5c493e !important;
-    color: #e6d8c8 !important;
+    background-color: #e8dccb !important;
+    border: 1px solid #c7b49e !important;
+    color: #2b211c !important;
 }
 .ornament-divider {
     text-align: center;
-    color: #c4a47c;
+    color: #8c7156;
     font-size: 18px;
     letter-spacing: 8px;
     margin: 4px 0 12px 0;
-    opacity: 0.85;
 }
 """
 
-# SVG-бордюр в стиле татарско-исламской геометрической вязи
+# SVG-бордюр в стиле татарско-исламской геометрической вязи для светлого фона
 TATAR_ORNAMENT_SVG = """
 <svg width="100%" height="22" viewBox="0 0 400 22" preserveAspectRatio="xMidYMid slice" xmlns="http://w3.org">
   <defs>
     <pattern id="tatar-star" x="0" y="0" width="40" height="22" patternUnits="userSpaceOnUse">
-      <path d="M20 2 L24 8 L31 8 L26 13 L28 20 L20 16 L12 20 L14 13 L9 8 L16 8 Z" fill="none" stroke="#c4a47c" stroke-width="1" opacity="0.55"/>
-      <circle cx="20" cy="11" r="2" fill="#597d63" opacity="0.8"/>
-      <path d="M0 11 Q10 3 20 11 T40 11" fill="none" stroke="#8c7156" stroke-width="0.8" opacity="0.4"/>
+      <path d="M20 2 L24 8 L31 8 L26 13 L28 20 L20 16 L12 20 L14 13 L9 8 L16 8 Z" fill="none" stroke="#9e8160" stroke-width="1.1" opacity="0.65"/>
+      <circle cx="20" cy="11" r="2" fill="#3b5943" opacity="0.85"/>
+      <path d="M0 11 Q10 3 20 11 T40 11" fill="none" stroke="#b59876" stroke-width="0.9" opacity="0.5"/>
     </pattern>
   </defs>
   <rect width="400" height="22" fill="url(#tatar-star)"/>
@@ -99,28 +105,28 @@ TATAR_ORNAMENT_SVG = """
 
 
 def render_mushaf_html(surah_label, aya_num):
-    """Отрисовывает карточку аята в стиле кофейного мусхафа с татарским орнаментом."""
+    """Отрисовывает карточку аята в стиле светлого пергаментного мусхафа."""
     surah_num = parse_surah_num(surah_label)
     uthmani_text = get_ayah_uthmani(surah_num, aya_num)
     return f"""
     <div style="
-        background: linear-gradient(180deg, #2c211c 0%, #241b17 100%);
-        border: 2px solid #6e5849;
+        background: linear-gradient(180deg, #fcf9f4 0%, #f2e8da 100%);
+        border: 2px solid #bfa78a;
         border-radius: 16px;
         padding: 12px 18px;
         margin: 8px 0;
-        box-shadow: inset 0 0 20px rgba(0,0,0,0.4);
+        box-shadow: inset 0 0 18px rgba(166, 138, 104, 0.18);
     ">
         {TATAR_ORNAMENT_SVG}
         <div dir="rtl" style="
-            color: #f7efe4;
+            color: #1f1713;
             padding: 16px 8px;
             text-align: center;
             font-size: 32px;
             line-height: 2.2;
             font-family: 'Amiri', 'Traditional Arabic', 'Scheherazade', serif;
         ">
-            {uthmani_text} <span style="color: #7da888; font-size: 24px;">﴿{aya_num}﴾</span>
+            {uthmani_text} <span style="color: #3b5943; font-size: 24px; font-weight: bold;">﴿{aya_num}﴾</span>
         </div>
         {TATAR_ORNAMENT_SVG}
     </div>
@@ -128,7 +134,7 @@ def render_mushaf_html(surah_label, aya_num):
 
 
 def build_diff_html(expected, predicted):
-    """Создаёт наглядную цветную подсветку совпадений и ошибок в фонетике."""
+    """Создаёт наглядную цветную подсветку совпадений и ошибок для светлого фона."""
     matcher = difflib.SequenceMatcher(None, expected, predicted)
     html_parts = []
 
@@ -137,37 +143,33 @@ def build_diff_html(expected, predicted):
         pred_chunk = predicted[j1:j2]
 
         if tag == "equal":
-            # Верно прочитанные звуки — мягкий болотно-зелёный
             html_parts.append(
-                f'<span style="color: #8fd19e; background: rgba(59, 89, 67, 0.35); padding: 2px 4px; border-radius: 4px;">{exp_chunk}</span>'
+                f'<span style="color: #1e4d2b; background: rgba(59, 89, 67, 0.18); padding: 2px 5px; border-radius: 5px;">{exp_chunk}</span>'
             )
         elif tag == "delete":
-            # Пропущенный звук или недотянутый мадд — терракотово-красный
             html_parts.append(
-                f'<span title="Пропущено / недотянуто" style="color: #ff9999; background: rgba(168, 50, 50, 0.45); text-decoration: underline wavy #ff6b6b; padding: 2px 4px; border-radius: 4px;">{exp_chunk}</span>'
+                f'<span title="Пропущено / недотянуто" style="color: #9e1c1c; background: rgba(217, 83, 79, 0.22); text-decoration: underline wavy #c9302c; padding: 2px 5px; border-radius: 5px;">{exp_chunk}</span>'
             )
         elif tag == "replace":
-            # Ошибка в букве или огласовке — красный с подсказкой
             html_parts.append(
-                f'<span title="Ожидалось: {exp_chunk} | Услышано: {pred_chunk}" style="color: #ffb3b3; background: rgba(180, 60, 45, 0.5); border-bottom: 2px solid #ff6b6b; padding: 2px 4px; border-radius: 4px;">{exp_chunk} ➔ {pred_chunk}</span>'
+                f'<span title="Ожидалось: {exp_chunk} | Услышано: {pred_chunk}" style="color: #9e1c1c; background: rgba(217, 83, 79, 0.25); border-bottom: 2px solid #c9302c; padding: 2px 5px; border-radius: 5px;">{exp_chunk} ➔ {pred_chunk}</span>'
             )
         elif tag == "insert":
-            # Лишний звук — янтарно-песочный
             html_parts.append(
-                f'<span title="Лишний звук" style="color: #ffd480; background: rgba(168, 120, 40, 0.4); padding: 2px 4px; border-radius: 4px;">+{pred_chunk}</span>'
+                f'<span title="Лишний звук" style="color: #8a5300; background: rgba(240, 173, 78, 0.28); padding: 2px 5px; border-radius: 5px;">+{pred_chunk}</span>'
             )
 
     legend = """
-    <div style="font-size: 13px; color: #cbbba8; margin-bottom: 10px; display: flex; gap: 14px; flex-wrap: wrap;">
-        <span><b style="color: #8fd19e;">■</b> Верно</span>
-        <span><b style="color: #ff9999;">■</b> Недотянутый мадд / пропуск</span>
-        <span><b style="color: #ffb3b3;">■</b> Ошибка буквы/огласовки</span>
-        <span><b style="color: #ffd480;">■</b> Лишний звук</span>
+    <div style="font-size: 13px; color: #5c493e; margin-bottom: 10px; display: flex; gap: 14px; flex-wrap: wrap;">
+        <span><b style="color: #2e6b3e;">■</b> Верно</span>
+        <span><b style="color: #c9302c;">■</b> Недотянутый мадд / пропуск</span>
+        <span><b style="color: #b52b27;">■</b> Ошибка буквы/огласовки</span>
+        <span><b style="color: #c77c00;">■</b> Лишний звук</span>
     </div>
     """
 
     return f"""
-    <div style="background: #1c1411; border: 1px solid #4a3b32; border-radius: 12px; padding: 14px;">
+    <div style="background: #fcf9f4; border: 1px solid #d4c3b0; border-radius: 12px; padding: 14px;">
         {legend}
         <div dir="rtl" style="font-size: 26px; line-height: 2.0; letter-spacing: 2px; text-align: right;">
             {"".join(html_parts)}
@@ -231,6 +233,13 @@ def check_tajweed(audio_path, surah_label, aya_num):
     return verdict, diff_html, sifat_table
 
 
+def on_audio_ready(audio_path):
+    """Активирует кнопку только тогда, когда аудиофайл полностью долетел до сервера."""
+    if audio_path is not None:
+        return gr.update(value="🔍 Проверить таджвид", interactive=True)
+    return gr.update(value="⏳ Запишите голос или дождитесь загрузки...", interactive=False)
+
+
 # Интерфейс приложения
 surah_choices = get_surah_choices()
 default_surah = surah_choices[0]
@@ -238,7 +247,7 @@ default_surah = surah_choices[0]
 with gr.Blocks(title="Quran Tajweed AI") as demo:
     gr.HTML("""
         <div style="text-align: center; padding: 6px 0;">
-            <h2 style="color: #f3ebe1; margin-bottom: 4px;">🕌 AI-учитель таджвида</h2>
+            <h2 style="color: #2b211c; margin-bottom: 4px;">🕌 AI-учитель таджвида</h2>
             <div class="ornament-divider">✦ ❖ ✦ ❖ ✦</div>
         </div>
     """)
@@ -265,12 +274,6 @@ with gr.Blocks(title="Quran Tajweed AI") as demo:
         label="Запись вашей рецитации",
     )
 
-    def on_audio_ready(audio_path):
-        """Активирует кнопку только тогда, когда аудиофайл полностью долетел до сервера."""
-        if audio_path is not None:
-            return gr.update(value="🔍 Проверить таджвид", interactive=True)
-        return gr.update(value="⏳ Запишите голос или дождитесь загрузки...", interactive=False)
-
     check_btn = gr.Button(
         "⏳ Запишите голос или дождитесь загрузки...",
         variant="primary",
@@ -285,13 +288,11 @@ with gr.Blocks(title="Quran Tajweed AI") as demo:
         label="Позвуковая таблица сифатов",
     )
 
-    # Следим за готовностью аудиофайла
     audio_input.change(
         fn=on_audio_ready,
         inputs=[audio_input],
         outputs=[check_btn],
     )
-
     surah_dropdown.change(
         fn=on_surah_change,
         inputs=[surah_dropdown],
